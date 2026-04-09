@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%; /* White */
+    --foreground: 0 0% 10%; /* Dark Gray for text */
+
+    --card: 0 0% 98%; /* Slightly off-white */
+    --card-foreground: 0 0% 10%; /* Dark Gray */
+
+    --popover: 0 0% 100%; /* White */
+    --popover-foreground: 0 0% 10%; /* Dark Gray */
+
+    --primary: 350 85% 58%; /* #EE3F5A - Crimson (Retained) */
+    --primary-foreground: 0 0% 100%; /* White text on crimson */
+
+    --secondary: 0 0% 95%; /* Light Gray */
+    --secondary-foreground: 0 0% 10%; /* Dark Gray */
+
+    --muted: 0 0% 96%; /* Very Light Gray */
+    --muted-foreground: 0 0% 40%; /* Medium-Dark Gray */
+
+    --accent: 350 85% 50%; /* Darker crimson for hover/accent states (Retained) */
+    --accent-foreground: 0 0% 100%; /* White */
+
+    --destructive: 0 72% 51%; /* Retained */
+    --destructive-foreground: 0 0% 100%; /* Retained */
+
+    --border: 0 0% 90%; /* Light Gray Border */
+    --input: 0 0% 98%; /* Slightly off-white for inputs */
+    --ring: 350 85% 58%; /* Crimson for focus rings (Retained) */
+    
+    --chart-1: 350 85% 58%;
+    --chart-2: 350 75% 68%;
+    --chart-3: 350 65% 78%;
+    --chart-4: 0 0% 70%; /* Adjusted Gray for better contrast */
+    --chart-5: 0 0% 60%; /* Adjusted Gray for better contrast */
+
+    --radius: 0.5rem;
+
+    /* Sidebar specific colors aligned with the new theme */
+    --sidebar-background: 0 0% 96%; /* Very Light Gray for sidebar */
+    --sidebar-foreground: 0 0% 20%; /* Dark Gray text for sidebar */
+    --sidebar-primary: 350 85% 58%; /* Crimson, same as app primary */
+    --sidebar-primary-foreground: 0 0% 100%; /* White */
+    --sidebar-accent: 350 85% 50%; /* Darker crimson for hover/active in sidebar */
+    --sidebar-accent-foreground: 0 0% 100%; /* White */
+    --sidebar-border: 0 0% 85%; /* Light Gray border for sidebar elements */
+    --sidebar-ring: 350 85% 58%; /* Crimson for focus rings in sidebar */
+
+    /* Cores para card não pago */
+    --unpaid-card-bg-hsl: 0 70% 55%; /* HSL for #df3d3d */
+    --unpaid-card-fg-hsl: 0 0% 100%; /* HSL for White */
+    --unpaid-card-muted-fg-hsl: 0 0% 90%; /* HSL for Light Gray */
+    --unpaid-card-border-hsl: 0 0% 80%; /* HSL for a slightly darker gray for borders on red */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply text-foreground;
+  }
+}
+
+@layer components {
+  .card-unpaid {
+    background-color: hsl(var(--unpaid-card-bg-hsl)) !important; /* Força o fundo vermelho */
+    color: hsl(var(--unpaid-card-fg-hsl)) !important; /* Força texto principal branco */
+  }
+
+  /* Elementos dentro do .card-unpaid que precisam de cores específicas */
+  .card-unpaid .unpaid-text-muted {
+    color: hsl(var(--unpaid-card-muted-fg-hsl)) !important;
+  }
+  .card-unpaid .unpaid-text-normal {
+    color: hsl(var(--unpaid-card-fg-hsl)) !important;
+  }
+  .card-unpaid .unpaid-border {
+    border-color: hsl(var(--unpaid-card-border-hsl)) !important;
+  }
+  .card-unpaid .unpaid-icon-primary { /* Para ícones que seriam primary, mas no card vermelho devem ser brancos */
+    color: hsl(var(--unpaid-card-fg-hsl)) !important;
+  }
+
+  .card-unpaid .unpaid-checkbox {
+    border-color: hsl(var(--unpaid-card-muted-fg-hsl)) !important;
+  }
+  .card-unpaid .unpaid-checkbox[data-state="checked"] {
+    background-color: hsl(var(--unpaid-card-muted-fg-hsl)) !important;
+    border-color: hsl(var(--unpaid-card-muted-fg-hsl)) !important;
+  }
+  .card-unpaid .unpaid-checkbox[data-state="checked"] svg {
+     color: hsl(var(--unpaid-card-bg-hsl)) !important; /* Checkmark cor de fundo do card para contraste */
+  }
+
+  .card-unpaid .unpaid-button-date {
+    border-color: hsl(var(--unpaid-card-border-hsl)) !important;
+    color: hsl(var(--unpaid-card-muted-fg-hsl)) !important;
+    background-color: transparent; /* Garante que não haja outro bg */
+  }
+  .card-unpaid .unpaid-button-date:hover {
+     background-color: hsla(var(--unpaid-card-fg-hsl), 0.1) !important; /* Branco com alfa para hover */
+  }
+  .card-unpaid .unpaid-button-date .lucide-calendar {
+      color: hsl(var(--unpaid-card-muted-fg-hsl)) !important;
+   }
+  .card-unpaid .unpaid-button-date:disabled {
+    opacity: 0.7 !important;
+    background-color: transparent !important;
+    border-color: hsl(var(--unpaid-card-border-hsl), 0.7) !important;
+    color: hsl(var(--unpaid-card-muted-fg-hsl), 0.7) !important;
+  }
+  .card-unpaid .unpaid-button-date:disabled .lucide-calendar {
+    color: hsl(var(--unpaid-card-muted-fg-hsl), 0.7) !important;
+  }
+
+
+   .card-unpaid .unpaid-popover-content {
+      background-color: hsl(var(--unpaid-card-bg-hsl)) !important;
+      border-color: hsl(var(--unpaid-card-border-hsl)) !important;
+   }
+    .card-unpaid .unpaid-popover-content button:not([disabled]),
+    .card-unpaid .unpaid-popover-content span,
+    .card-unpaid .unpaid-popover-content div[role=" regione"] { /* caption_label do react-day-picker */
+        color: hsl(var(--unpaid-card-fg-hsl)) !important;
+    }
+    .card-unpaid .unpaid-popover-content .rdp-button_disabled,
+    .card-unpaid .unpaid-popover-content .rdp-day_disabled {
+        color: hsla(var(--unpaid-card-muted-fg-hsl), 0.5) !important;
+        opacity: 1 !important; /* Evitar que a opacidade padrão do rdp interfira */
+    }
+    .card-unpaid .unpaid-popover-content .rdp-day_selected:not(.rdp-day_disabled) {
+        background-color: hsl(var(--primary)) !important; /* Mantém o tema primário para seleção */
+        color: hsl(var(--primary-foreground)) !important;
+    }
+     .card-unpaid .unpaid-popover-content .rdp-day_today:not(.rdp-day_selected):not(.rdp-day_disabled) {
+        background-color: hsl(var(--accent)) !important; /* Mantém o tema accent para hoje */
+        color: hsl(var(--accent-foreground)) !important;
+    }
+    .card-unpaid .unpaid-popover-content .rdp-nav_button {
+        color: hsl(var(--unpaid-card-fg-hsl)) !important;
+        border: 1px solid hsl(var(--unpaid-card-border-hsl)) !important;
+    }
+    .card-unpaid .unpaid-popover-content .rdp-nav_button:hover {
+        background-color: hsla(var(--unpaid-card-fg-hsl), 0.1) !important;
+    }
+
+}
+
+@layer utilities {
+  .logo-pulse-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 140px; /* Diameter of the circle */
+    height: 140px; /* Diameter of the circle */
+    border-radius: 50%;
+    border: 2px solid #f04c67; /* Color requested by user */
+    animation: logo-pulse-animation 2s infinite ease-out;
+    pointer-events: none; /* To ensure it doesn't block interactions */
+    transform-origin: center center; /* Ensures scaling is from the center */
+  }
+
+  @keyframes logo-pulse-animation {
+    0% {
+      transform: translate(-50%, -50%) scale(0.9);
+      opacity: 1;
+    }
+    70% {
+      transform: translate(-50%, -50%) scale(1.2);
+      opacity: 0;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(0.9);
+      opacity: 0;
+    }
+  }
+}
